@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest"><title>K-danse · Fractionné</title>
+<meta name="theme-color" content="#103E91"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLLWRhbnNlIj48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI5IiBmaWxsPSIjMTAzRTkxIi8+PGcgZmlsbD0iI0ZGOTgyRiI+PGNpcmNsZSBjeD0iODciIGN5PSIyNyIgcj0iOS41Ii8+PHBhdGggZD0iTTMyIDQ2IDUxIDMzUTU0IDMxIDU4IDMyTDcyIDM1IDkwIDUyIDEwNiA0MFExMTAgMzggMTA5IDQzTDkzIDYxUTkwIDY0IDg3IDYyTDc0IDUzIDYyIDY2IDc3IDc4IDk0IDEwOVE5NSAxMTQgOTEgMTEyTDY2IDg2IDUwIDc3IDM1IDg4UTMyIDkwIDI5IDg4TDEwIDc1UTggNzEgMTMgNzJMMzEgNzcgNTkgNDMgNTQgNDEgMzQgNTFRMjkgNTIgMzIgNDZaIi8+PC9nPjwvc3ZnPg=="><style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:970px;background:#edf3fc;color:#102e60;font:16px system-ui}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:8px 0 22px;font-size:23px;font-weight:800;letter-spacing:-1px}small,p,footer{font-size:14px;letter-spacing:0;font-weight:400;line-height:1.5}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}article,fieldset{min-width:0;border:0;margin:0;padding:24px;border-radius:26px;background:white}article{text-align:center;background:#0A3076;color:white;--tone:#FF982F}#phase,h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}#phase{color:var(--tone)}#ring{width:min(100%,302px);aspect-ratio:1;margin:24px auto;background:conic-gradient(var(--tone) var(--left,100%),#365ca2 0);padding:9px;border-radius:100%}#face{height:100%;border-radius:100%;background:#0A3076;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}#time{font-size:26cqw;font-weight:700;letter-spacing:-.06em;line-height:1.25}#name{font-size:8cqw;color:var(--tone)}#next{margin-bottom:20px}button,input,select{font:inherit;color:inherit;background:#edf3fc;border:0;border-radius:11px;padding:10px;min-height:44px}button,select{cursor:pointer}button{font-weight:650}button:active{transform:scale(.97)}article button{color:#0A3076;flex:1;background:#FF982F;padding:15px}#stop{background:#31599f;color:white}button:disabled,fieldset:disabled{opacity:.55;cursor:default}select{width:100%;margin:6px 0}h3{margin:17px 0 6px;color:#33578b}input{width:55px;text-align:center;padding:6px 2px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.row{margin:6px 0}.duration{white-space:nowrap}#tests button{flex:1;background:#ffffff13;color:white;padding:8px 2px;font-size:14px}i{display:block;color:#FF982F;letter-spacing:2px;font-style:normal}footer{margin:18px 4px;color:#385178}#warn{color:#ffdc91}#reset{font-size:14px}#elapsed,#time{font-variant-numeric:tabular-nums}p{margin-bottom:0}
+@media(max-width:740px){main{grid-template-columns:1fr}body{padding:10px;max-width:480px}article,fieldset{padding:17px}#ring{max-width:255px;margin:17px auto}header{margin:4px 5px 12px}}
+
+body,html{background:#103E91}
+header{color:white}
+.brand{display:flex;align-items:center;font-size:clamp(23px,5vw,34px);font-weight:850;font-style:italic;letter-spacing:-1px;white-space:nowrap;gap:6px}
+header small{text-align:right}
+article{background:#0A3076;border:1px solid #ffffff36}
+#face{background:#0A3076}
+#stop{background:#31599f}
+article button{color:#082658}
+#stop,#tests button{color:white}
+@media(max-width:390px){header small{max-width:110px}.brand img{width:44px;height:44px}}
+</style>
+<header><span class="brand"><img width="52" height="52" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLLWRhbnNlIj48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI5IiBmaWxsPSIjMTAzRTkxIi8+PGcgZmlsbD0iI0ZGOTgyRiI+PGNpcmNsZSBjeD0iODciIGN5PSIyNyIgcj0iOS41Ii8+PHBhdGggZD0iTTMyIDQ2IDUxIDMzUTU0IDMxIDU4IDMyTDcyIDM1IDkwIDUyIDEwNiA0MFExMTAgMzggMTA5IDQzTDkzIDYxUTkwIDY0IDg3IDYyTDc0IDUzIDYyIDY2IDc3IDc4IDk0IDEwOVE5NSAxMTQgOTEgMTEyTDY2IDg2IDUwIDc3IDM1IDg4UTMyIDkwIDI5IDg4TDEwIDc1UTggNzEgMTMgNzJMMzEgNzcgNTkgNDMgNTQgNDEgMzQgNTFRMjkgNTIgMzIgNDZaIi8+PC9nPjwvc3ZnPg==">K-danse</span><small>Fractionné à trois allures</small></header>
+<div class="row" style="color:white;margin:0 0 16px"><small id="offline" role="status">Préparation hors connexion…</small><button hidden id="install" style="background:#ff982f;color:#082658">Installer</button></div><main><article>
+<div class="row"><span id="phase"></span><span id="elapsed">00:00</span></div>
+<div id="ring"><div id="face"><strong id="name"></strong><div id="time"></div></div></div>
+<div id="next"></div>
+<div class="row"><button id="go">Démarrer</button><button id="stop" disabled>Arrêter</button></div>
+<p id="warn" role="status"></p>
+<p>Tester les signaux sonores</p>
+<div class="row" id="tests"><button><i>●</i>Marche</button><button><i>●●</i>Footing</button><button><i>●●●</i>Course</button></div>
+<p>Dans Chrome sur Android, lancez la lecture avant de verrouiller l’écran.</p><button id="trial">Tester écran verrouillé · 30 s</button>
+</article>
+<section style="min-width:0"><div style="background:white;padding:18px;border-radius:22px;margin-bottom:12px"><label class="row"><strong>Métronome</strong><input type="checkbox" checked id="metro" style="width:28px;accent-color:#f77b10"></label><small>Marche 60 · Footing 100 · Course 140 battements/min. Repères sonores indépendants de vos foulées.</small></div><fieldset id="settings">
+
+<strong>Mes trois déroulements</strong>
+<p>Les blocs se suivent dans l’ordre. Indiquez 0 répétition pour ignorer un bloc, ou 00:00 pour sauter un exercice.</p>
+<div id="blocks"></div>
+<label class="row"><input type="checkbox" id="repeat" style="width:25px;accent-color:#f77b10">Recommencer la séance en boucle</label>
+
+<div class="row"><strong id="total"></strong><button id="reset">Réinitialiser</button></div>
+<p id="summary"></p>
+<p>Vous pouvez couper le métronome pendant la séance. Les signaux de changement restent actifs.</p>
+</fieldset></section></main>
+
+<script>
+const $=id=>document.getElementById(id), labels=['Marche rapide','Footing','Course active','Marche lente'],colors=['#FF982F','#7ae4ff','#ffad75','#FF982F'],types=[0,1,2,1,0,3]
+const fmt=s=>[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
+let state='idle',plan=[],total=0,repeat=false
+const initial=[[1,0,300,300],[5,60,180,60],[1,0,0,300]]
+const order=[[0,1,2],[2,1,0],[2,1,0]]
+const fields=[]
+for(let i=0;i<3;i++){
+let name='Bloc '+(i+1)
+function input(id,label,max){
+fields.push(id)
+return '<input type="number" inputmode="numeric" min="0" max="'+max+'" required id="'+id+'" aria-label="'+name+' '+label+'">'
+}
+$('blocks').insertAdjacentHTML('beforeend','<div style="border-top:1px solid #d7e4f6;margin-top:16px"><h3 class="row">'+name+'<span id="sum'+i+'"></span></h3><label class="row">Répétitions'+input('r'+i,'répétitions',99)+'</label><div id="body'+i+'"><small>Durées en minutes et secondes</small>'+order[i].map(k=>'<div class="row">'+labels[k]+'<span class="duration">'+input('m'+i+k,labels[k]+' minutes',99)+' : '+input('s'+i+k,labels[k]+' secondes',59)+'</span></div>').join('')+'</div></div>')
+}
+function defaults(){
+initial.forEach(([r,c,f,m],i)=>{
+$('r'+i).value=r
+;[m,f,c].forEach((v,k)=>{$('m'+i+k).value=Math.floor(v/60);$('s'+i+k).value=fmt(v).slice(-2)})
+})
+$('repeat').checked=false
+}
+function restore(){
+defaults()
+try{let [values,b,a]=JSON.parse(localStorage.getItem('cadence-blocks'));fields.forEach((id,j)=>$(id).value=values[j]);$('repeat').checked=b;$('metro').checked=a}catch{}
+}
+function save(){try{localStorage.setItem('cadence-blocks',JSON.stringify([fields.map(id=>$(id).value),repeat,$('metro').checked]))}catch{}}
+function configure(){
+plan=[];total=0;repeat=$('repeat').checked
+let message='',active=[]
+for(let i=0;i<3;i++){
+let r=$('r'+i),count=Number(r.value),sum=$('sum'+i)
+$('body'+i).hidden=r.validity.valid&&!count
+if(!r.validity.valid){sum.textContent='À corriger';message='Entrez entre 0 et 99 répétitions.';continue}
+if(!count){sum.textContent='Ignoré';continue}
+let seq=order[i].map(k=>[k,$('m'+i+k),$('s'+i+k)])
+if(seq.some(([k,m,s])=>!m.validity.valid||!s.validity.valid)){sum.textContent='À corriger';message='Minutes de 0 à 99 et secondes de 0 à 59.';continue}
+let before=total
+for(let n=1;n<=count;n++)for(let [k,m,s] of seq){
+let len=60*Number(m.value)+Number(s.value)
+if(len){plan.push([total,len,k,'Bloc '+(i+1)+' · '+n+'/'+count]);total+=len}
+}
+if(total===before){message='Indiquez une durée ou mettez le bloc à zéro répétition.';sum.textContent='Durée nulle';continue}
+sum.textContent=fmt(total-before)
+active.push('Bloc '+(i+1)+' × '+count)
+}
+if(total>14400)message='Limitez la séance à quatre heures avant mise en boucle.'
+if(!message)save()
+if(!total&&!message)message='Activez au moins un bloc.'
+if(message){total=0;plan=[]}
+$('go').disabled=!total
+$('summary').textContent=message||active.join(' → ')+(repeat?' · En boucle':' · Arrêt automatique')
+$('total').textContent='Séance · '+fmt(total)
+render(0)
+}
+function render(t){
+let i=plan.findIndex(([a,l])=>t<a+l)
+$('elapsed').textContent=fmt(Math.floor(Math.min(t,total)))
+if(i<0){
+$('phase').textContent=total?'Fin':'Réglages'
+$('time').textContent='00:00'
+$('name').textContent=total?'Terminé':'En attente'
+$('next').textContent=total?'Séance terminée':$('summary').textContent
+$('ring').style.setProperty('--left','0%')
+return
+}
+let [a,l,k,title]=plan[i],left=a+l-t,n=plan[i+1]||(repeat?plan[0]:null)
+$('phase').textContent=(state==='paused'?'Pause · ':'')+title
+$('name').textContent=labels[k]
+$('time').textContent=fmt(Math.ceil(left))
+$('ring').style.setProperty('--left',100*left/l+'%')
+document.querySelector('article').style.setProperty('--tone',colors[k])
+$('next').textContent=n?'Ensuite · '+labels[n[2]]+' · '+fmt(n[1]):'Puis fin de séance'
+}
+
+const rate=8000
+function wav(seconds,events,clicks){
+const buf=new ArrayBuffer(44+rate*seconds),v=new DataView(buf),pcm=new Uint8Array(buf,44)
+pcm.fill(128)
+function str(p,s){for(let c of s)v.setUint8(p++,c.charCodeAt(0))}
+str(0,'RIFF');v.setUint32(4,buf.byteLength-8,true);str(8,'WAVEfmt ');v.setUint32(16,16,true)
+v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate,true);v.setUint16(32,1,true);v.setUint16(34,8,true);str(36,'data');v.setUint32(40,pcm.length,true)
+function tone(at,f,t,amp){
+let p=Math.round(at*rate)
+for(let i=0;i<t*rate&&p+i<pcm.length;i++)pcm[p+i]=128+Math.round(amp*Math.sin(i*2*Math.PI*f/rate)*Math.min(1,i/32)*Math.exp(-4*i/(rate*t)))
+}
+for(const [at,len,k] of events){
+let notes=[[440],[660,660],[880,880,880],[440,330],[660,440,330]][k]
+notes.forEach((f,i)=>tone(at+i*.19,f,.16,99))
+if(clicks&&k!==4)for(let t=60/[60,100,140,60][k];t<len-.04;t+=60/[60,100,140,60][k])if(t>notes.length*.19)tone(at+t,1150,.045,39)
+}
+return new Blob([buf],{type:'audio/wav'})
+}
+function track(part,clicks){
+if(part==='test')return wav(30,[[0,10,0],[10,10,1],[20,10,2]],clicks)
+return repeat?wav(total,plan,clicks):wav(total+1,[...plan,[total,1,4]],clicks)
+}
+let player=new Audio(),part='',round=0,previous=0,url='',preview=new Audio(),sample=''
+function loadTrack(p,at=0){
+part=p;previous=at
+if(url)URL.revokeObjectURL(url)
+url=URL.createObjectURL(track(p,$('metro').checked))
+player.loop=p!=='test'&&repeat;player.src=url
+if(at)player.currentTime=at
+}
+function controls(){
+$('settings').disabled=state!=='idle';$('stop').disabled=state==='idle'
+$('go').textContent={idle:'Démarrer',running:'Pause',paused:'Reprendre'}[state]
+for(let b of [...$('tests').children,$('trial')])b.disabled=state!=='idle'
+}
+function play(){
+$('warn').textContent=''
+state='running';controls()
+player.play().catch(e=>{if(e.name!=='AbortError'){finish(false);$('warn').textContent='Lecture impossible. Ouvrez le fichier dans Chrome et relancez.'}})
+}
+function begin(p){
+preview.pause();round=0;loadTrack(p);play();sync()
+}
+function finish(done){
+player.pause();state='idle';controls();$('go').disabled=!total
+player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''
+render(0)
+if(done){$('phase').textContent=part==='test'?'Test terminé':'Séance terminée';$('name').textContent='Terminé';$('time').textContent='00:00';$('next').textContent=part==='test'?'Marche, footing, course':'Séance terminée';$('elapsed').textContent=part==='test'?'00:30':fmt(total)}
+}
+function sync(){
+if(state==='idle'||!player.readyState)return
+let t=player.currentTime
+if(part==='test'){
+let k=Math.min(2,Math.floor(t/10))
+$('phase').textContent=state==='paused'?'En pause':'Test audio'
+$('elapsed').textContent=fmt(Math.floor(t));$('name').textContent=labels[k];$('time').textContent=fmt(Math.ceil(10-t%10));$('next').textContent=k===2?'Fin du test':'Ensuite · '+labels[k+1]
+$('ring').style.setProperty('--left',100-10*(t%10)+'%');document.querySelector('article').style.setProperty('--tone',colors[k]);return
+}
+render(repeat?t%total:t)
+}
+
+player.ontimeupdate=sync;player.onended=()=>{if(state==='idle')return
+finish(true)}
+player.onpause=()=>{if(!player.ended&&player.paused&&state==='running'&&player.readyState){state='paused';controls();sync()}}
+player.onplay=()=>{if(state!=='idle'){state='running';controls()}}
+$('go').onclick=()=>{if(state==='idle')begin('session');else if(state==='running'){player.pause();state='paused';controls();sync()}else play()}
+$('stop').onclick=()=>finish(false)
+$('trial').onclick=()=>begin('test')
+$('metro').onchange=()=>{
+if(state==='idle'){configure();return}
+let running=state==='running'
+loadTrack(part,player.currentTime)
+if(running)play()
+try{save()}catch{}
+}
+Array.from($('tests').children).forEach((b,i)=>b.onclick=()=>{
+if(sample)URL.revokeObjectURL(sample)
+sample=URL.createObjectURL(wav(4,[[0,4,i]],$('metro').checked))
+preview.src=sample;preview.play().catch(()=>{})
+})
+if('mediaSession' in navigator){
+navigator.mediaSession.metadata=new MediaMetadata({title:'K-danse',artist:'Fractionné à trois allures'})
+navigator.mediaSession.setActionHandler('play',()=>{if(state==='paused')play()})
+navigator.mediaSession.setActionHandler('pause',()=>player.pause())
+}
+
+$('settings').oninput=e=>{configure()}
+$('reset').onclick=()=>{defaults();configure()}
+restore();configure()
+setInterval(sync,100)
+</script><script>
+const statusLabel=document.getElementById('offline')
+const installButton=document.getElementById('install')
+let installEvent
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault()
+ installEvent=e
+ installButton.hidden=false
+})
+installButton.onclick=async()=>{
+ if(!installEvent)return
+ installButton.hidden=true
+ await installEvent.prompt()
+ installEvent=null
+}
+window.addEventListener('appinstalled',()=>{installButton.hidden=true})
+if(location.protocol==='file:'){
+ statusLabel.textContent='Installation disponible depuis le site HTTPS.'
+}else if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+ statusLabel.textContent='✓ Prêt hors connexion'
+ }).catch(()=>{statusLabel.textContent='Mode hors connexion indisponible. Rechargez avec Internet.'})
+}else statusLabel.textContent='Mode hors connexion indisponible.'
+</script>
+</html>
+
